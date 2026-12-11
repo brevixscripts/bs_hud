@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BS HUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ox.css">
+</head>
+<body>
+<div id="hud" class="hidden">
+
+    <!-- ─────────── Minimap frame ─────────── -->
+    <div id="minimap" class="minimap hidden">
+        <div class="mm-frame"></div>
+        <div class="mm-corner tl"></div><div class="mm-corner tr"></div>
+        <div class="mm-corner bl"></div><div class="mm-corner br"></div>
+    </div>
+
+    <!-- ─────────── Header: logo, ID, clock ─────────── -->
+    <section class="el" id="el-brand" data-el="brand">
+        <div class="brand" data-show="brand">
+            <div class="logo" id="brand-short">RP</div>
+            <div class="brand-text">
+                <strong id="brand-name">YOUR SERVER</strong>
+                <span id="brand-sub">ROLEPLAY</span>
+            </div>
+        </div>
+        <div class="brand-meta">
+            <div class="chip" data-show="serverInfo"><i data-icon="id"></i><span class="num" id="pid">0</span></div>
+            <div class="chip" data-show="serverInfo"><i data-icon="users"></i><span class="num" id="players">0</span></div>
+            <div class="chip" data-show="clock"><i data-icon="clock"></i><span class="num" id="clock">00:00</span></div>
+        </div>
+    </section>
+
+    <!-- ─────────── Money ─────────── -->
+    <section class="el" id="el-money" data-el="money">
+        <div class="money c-emerald" data-show="money" id="m-cash">
+            <span class="m-ico"><i data-icon="wallet"></i></span>
+            <div class="m-body"><em data-i18n="cash">Cash</em><strong class="num">$0</strong></div>
+            <span class="m-delta"></span>
+        </div>
+        <div class="money c-sky" data-show="bank" id="m-bank">
+            <span class="m-ico"><i data-icon="bank"></i></span>
+            <div class="m-body"><em data-i18n="bank">Bank</em><strong class="num">$0</strong></div>
+            <span class="m-delta"></span>
+        </div>
+        <div class="money c-rose" data-show="black" id="m-black">
+            <span class="m-ico"><i data-icon="mask"></i></span>
+            <div class="m-body"><em data-i18n="black">Dirty money</em><strong class="num">$0</strong></div>
+            <span class="m-delta"></span>
+        </div>
+    </section>
+
+    <!-- ─────────── Job ─────────── -->
+    <section class="el" id="el-job" data-el="job">
+        <div class="job" data-show="job">
+            <span class="job-ico"><i data-icon="briefcase"></i></span>
+            <div class="job-body">
+                <strong id="job-label" data-i18n="unemployed">Unemployed</strong>
+                <span id="job-grade">-</span>
+            </div>
+            <span class="duty hidden" id="job-duty"></span>
+        </div>
+    </section>
+
+    <!-- ─────────── Compass + street ─────────── -->
+    <section class="el" id="el-location" data-el="location">
+        <div class="street" data-show="street">
+            <span class="dir num" id="dir">N</span>
+            <div class="street-text">
+                <strong id="street">-</strong>
+                <span id="zone">-</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─────────── Statuses ─────────── -->
+    <section class="el" id="el-status" data-el="status">
+        <div class="status" data-show="status" id="status"></div>
+    </section>
+
+    <!-- ─────────── Voice ─────────── -->
+    <section class="el" id="el-voice" data-el="voice">
+        <div class="voice" data-show="voice" id="voice">
+            <span class="v-ico"><i data-icon="mic"></i></span>
+            <span class="v-range"><b></b><b></b><b></b></span>
+            <span class="v-radio hidden" id="v-radio"><i data-icon="radio"></i><span class="num"></span></span>
+        </div>
+    </section>
+
+    <!-- ─────────── Vehicle: digital dashboard ─────────── -->
+    <section class="el" id="el-vehicle" data-el="vehicle">
+        <div class="vehicle hidden style-advanced" data-show="vehicle" id="vehicle">
+            <!-- ═══ Advanced: arc gauge ═══ -->
+            <div class="adv">
+                <svg viewBox="0 0 220 220" class="adv-svg">
+                    <path class="a-track" pathLength="100" d="M 39.53 169.13 A 92 92 0 1 1 180.47 169.13" />
+                    <path class="a-fill" id="a-fill" pathLength="100" d="M 39.53 169.13 A 92 92 0 1 1 180.47 169.13" />
+                    <path class="a-line" id="a-line" pathLength="100" d="M 33.40 174.28 A 100 100 0 1 1 186.60 174.28" />
+                    <path class="a-side-track" pathLength="100" d="M 180.71 194.26 A 110 110 0 0 0 180.71 25.74" />
+                    <path class="a-fuel" id="a-fuel" pathLength="100" d="M 180.71 194.26 A 110 110 0 0 0 180.71 25.74" />
+                    <path class="a-side-track thin" pathLength="100" d="M 158.18 178.81 A 84 84 0 0 0 191.14 131.74" />
+                    <path class="a-eng" id="a-eng" pathLength="100" d="M 158.18 178.81 A 84 84 0 0 0 191.14 131.74" />
+                </svg>
+                <div class="adv-center">
+                    <div class="adv-speed"><strong class="num" id="v-speed"><b>0</b><b>0</b>0</strong><em id="v-unit">km/h</em></div>
+                    <span class="adv-street" id="v-street">—</span>
+                    <div class="adv-ind">
+                        <i id="i-engine" data-i18n-title="v_engine"></i><i id="i-lights" data-i18n-title="v_lights"></i><i id="i-lock" data-i18n-title="v_lock"></i>
+                        <i id="i-cruise" data-i18n-title="v_cruise"></i><i id="i-abs" data-i18n-title="v_abs"></i><i id="i-brake" data-i18n-title="v_handbrake"></i>
+                    </div>
+                    <span class="adv-odo num" id="v-odo">------ km</span>
+                </div>
+                <span class="adv-gear num" id="v-gear">N</span>
+                <span class="adv-belt" id="v-belt" data-i18n-title="v_seatbelt"></span>
+                <span class="adv-label fuel"><span data-i18n="v_fuel_short">FUEL</span> <b class="num" id="v-fuel">0</b></span>
+                <div class="adv-alt hidden" id="v-alt"><span class="num">0</span><em>m</em></div>
+                <div class="adv-nitro" id="v-nitro" hidden><i><i></i></i>NOS</div>
+            </div>
+
+            <!-- ═══ Basic: number + bar ═══ -->
+            <div class="bas">
+                <div class="bas-top">
+                    <strong class="num" id="b-speed">0</strong>
+                    <div class="bas-meta"><em id="b-unit">km/h</em><span id="b-street">—</span></div>
+                    <span class="bas-gear num" id="b-gear">N</span>
+                    <span class="adv-belt" id="b-belt"></span>
+                </div>
+                <div class="bas-bar"><span id="b-rpm"></span></div>
+                <div class="bas-foot">
+                    <span><span data-i18n="v_fuel">FUEL</span> <b class="num" id="b-fuel">0%</b></span>
+                    <span><span data-i18n="v_engine_up">ENGINE</span> <b class="num" id="b-eng">0%</b></span>
+                    <span class="num" id="b-odo">------ km</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+<!-- Notifications -->
+<div id="notify" class="notify pos-top-left"></div>
+
+<!-- Requests: accept / decline (client/request.lua) -->
+<div id="hud-request" class="req idle"></div>
+
+<!-- Cinematic mode -->
+<div id="cinema" class="cinema"><div></div><div></div></div>
+
+<!-- ─────────── ox_lib UI (ox.js) ─────────── -->
+<div id="ox" class="ox">
+    <div class="ox-backdrop idle" id="ox-backdrop"></div>
+    <div class="ox-slot idle" id="ox-textui"></div>
+    <div class="ox-slot idle" id="ox-progress"></div>
+    <div class="ox-slot idle" id="ox-circle"></div>
+    <div class="ox-slot idle" id="ox-context"></div>
+    <div class="ox-slot idle" id="ox-menu"></div>
+    <div class="ox-slot idle" id="ox-skill"></div>
+    <div class="ox-slot idle" id="ox-radial"></div>
+    <div class="ox-slot idle" id="ox-input"></div>
+    <div class="ox-slot idle" id="ox-alert"></div>
+</div>
+
+<!-- ─────────── Settings ─────────── -->
+<div id="settings" class="settings hidden">
+    <div class="panel">
+        <header class="p-head">
+            <div class="brand">
+                <div class="logo" id="p-logo">RP</div>
+                <div class="titles"><h1 data-i18n="title">HUD SETTINGS</h1><p data-i18n="subtitle">Every change is saved instantly</p></div>
+            </div>
+            <button class="icon-btn" id="p-close" data-i18n-title="close"><i data-icon="x"></i></button>
+        </header>
+
+        <div class="p-body">
+            <nav class="tabs">
+                <button class="tab active" data-tab="elements"><i data-icon="layers"></i><span data-i18n="tab_elements">Elements</span></button>
+                <button class="tab" data-tab="layout"><i data-icon="move"></i><span data-i18n="tab_layout">Layout</span></button>
+                <button class="tab" data-tab="look"><i data-icon="palette"></i><span data-i18n="tab_look">Appearance</span></button>
+                <button class="tab" data-tab="map"><i data-icon="map"></i><span data-i18n="tab_map">Minimap</span></button>
+                <button class="tab" data-tab="vehicle"><i data-icon="car"></i><span data-i18n="tab_vehicle">Vehicle</span></button>
+                <button class="tab" data-tab="notify"><i data-icon="bell"></i><span data-i18n="tab_notify">Notifications</span></button>
+                <div class="tabs-foot">
+                    <button class="btn ghost wide" id="p-reset"><i data-icon="reset"></i><span data-i18n="reset">Reset</span></button>
+                </div>
+            </nav>
+
+            <div class="pages">
+                <!-- Elements -->
+                <div class="page active" data-page="elements">
+                    <h2 data-i18n="visible_elements">Visible elements</h2>
+                    <div class="grid2" id="toggles"></div>
+                </div>
+
+                <!-- Layout -->
+                <div class="page" data-page="layout">
+                    <h2 data-i18n="layout_title">HUD layout</h2>
+                    <p class="p-note" data-i18n="layout_desc">Move and resize every HUD element with the mouse.</p>
+                    <div class="lay-actions">
+                        <button class="btn primary" id="lay-edit"><i data-icon="move"></i><span data-i18n="layout_edit">Edit layout</span></button>
+                        <button class="btn ghost" id="lay-reset"><i data-icon="reset"></i><span data-i18n="layout_reset">Reset layout</span></button>
+                    </div>
+                    <h2 data-i18n="layout_controls">Controls</h2>
+                    <div class="keys">
+                        <div class="key-row"><span data-i18n="lc_move">Move</span><kbd data-i18n="lk_move">Drag</kbd></div>
+                        <div class="key-row"><span data-i18n="lc_scale">Resize</span><kbd data-i18n="lk_scale">Mouse wheel</kbd></div>
+                        <div class="key-row"><span data-i18n="lc_nudge">Fine move (hovered element)</span><kbd data-i18n="lk_nudge">Arrows · Shift = 10px</kbd></div>
+                        <div class="key-row"><span data-i18n="lc_reset">Reset element</span><kbd data-i18n="lk_reset">Right click</kbd></div>
+                        <div class="key-row"><span data-i18n="lc_cancel">Cancel</span><kbd>ESC</kbd></div>
+                    </div>
+                </div>
+
+                <!-- Appearance -->
+                <div class="page" data-page="look">
+                    <h2 data-i18n="accent">Accent color</h2>
+                    <div class="swatches" id="accents"></div>
+
+                    <h2 data-i18n="status_style">Status style</h2>
+                    <div class="seg" id="statusStyle">
+                        <button data-v="rings"><i data-icon="ring"></i><span data-i18n="rings">Rings</span></button>
+                        <button data-v="bars"><i data-icon="bars"></i><span data-i18n="bars">Bars</span></button>
+                        <button data-v="minimal"><i data-icon="dots"></i><span data-i18n="minimal">Minimal</span></button>
+                    </div>
+
+                    <h2 data-i18n="opacity">Opacity</h2>
+                    <div class="range-row"><label data-i18n="opacity">Opacity</label><input type="range" id="opacity" min="0.3" max="1" step="0.05"><span class="num" id="opacity-v">100%</span></div>
+
+                    <h2 data-i18n="statuses">Statuses</h2>
+                    <label class="switch-row"><div><strong data-i18n="autohide">Hide full statuses</strong><span data-i18n="autohide_desc"></span></div><input type="checkbox" id="autoHideStatus"><i class="switch"></i></label>
+                    <div class="range-row"><label data-i18n="threshold">Threshold</label><input type="range" id="autoHideThreshold" min="50" max="100" step="5"><span class="num" id="autoHideThreshold-v">90%</span></div>
+                    <label class="switch-row"><div><strong data-i18n="clock24">24 hour clock</strong><span data-i18n="clock24_desc"></span></div><input type="checkbox" id="clock24"><i class="switch"></i></label>
+                </div>
+
+                <!-- Minimap -->
+                <div class="page" data-page="map">
+                    <h2 data-i18n="tab_map">Minimap</h2>
+                    <label class="switch-row"><div><strong data-i18n="mm_onfoot">Show on foot too</strong><span data-i18n="mm_onfoot_desc"></span></div><input type="checkbox" id="mm-onFoot"><i class="switch"></i></label>
+                    <label class="switch-row"><div><strong data-i18n="mm_frame">Frame</strong><span data-i18n="mm_frame_desc"></span></div><input type="checkbox" id="mm-frame"><i class="switch"></i></label>
+                    <h2 data-i18n="shape">Shape</h2>
+                    <div class="seg" id="mm-shape">
+                        <button data-v="square"><i data-icon="square"></i><span data-i18n="square">Square</span></button>
+                        <button data-v="circle"><i data-icon="circle"></i><span data-i18n="circle">Round</span></button>
+                    </div>
+                </div>
+
+                <!-- Vehicle -->
+                <div class="page" data-page="vehicle">
+                    <h2 data-i18n="speedo_style">Speedometer style</h2>
+                    <div class="seg" id="speedoStyle">
+                        <button data-v="advanced"><i data-icon="cruise"></i><span data-i18n="arc">Arc</span></button>
+                        <button data-v="basic"><i data-icon="bars"></i><span data-i18n="simple">Simple</span></button>
+                    </div>
+                    <h2 data-i18n="speed_unit">Speed unit</h2>
+                    <div class="seg" id="speedUnit">
+                        <button data-v="kmh">KM/H</button>
+                        <button data-v="mph">MPH</button>
+                    </div>
+                    <h2 data-i18n="keys">Keys</h2>
+                    <div class="keys" id="keys"></div>
+                </div>
+
+                <!-- Notifications -->
+                <div class="page" data-page="notify">
+                    <h2 data-i18n="position">Position</h2>
+                    <div class="pos-screen" id="n-pos" data-label="Screen" data-i18n-label="screen">
+                        <button data-v="top-left"><i></i></button>
+                        <button data-v="top-center"><i></i></button>
+                        <button data-v="top-right"><i></i></button>
+                        <button data-v="bottom-left"><i></i></button>
+                        <button data-v="bottom-center"><i></i></button>
+                        <button data-v="bottom-right"><i></i></button>
+                    </div>
+                    <h2 data-i18n="behaviour">Behaviour</h2>
+                    <label class="switch-row"><div><strong data-i18n="n_enabled">Notifications</strong><span data-i18n="n_enabled_desc"></span></div><input type="checkbox" id="n-enabled"><i class="switch"></i></label>
+                    <label class="switch-row"><div><strong data-i18n="n_sound">Sound</strong><span data-i18n="n_sound_desc"></span></div><input type="checkbox" id="n-sound"><i class="switch"></i></label>
+                    <button class="btn wide" id="n-test"><i data-icon="bell"></i><span data-i18n="n_test">Test notifications</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ─────────── Layout editor (/hud -> Layout) ─────────── -->
+<div id="edit-grid" class="edit-grid"></div>
+<div id="edit-bar" class="edit-bar hidden">
+    <div class="eb-title">
+        <b data-i18n="edit_title">LAYOUT EDITOR</b>
+        <span data-i18n="edit_help">Drag: move · Wheel: resize · Right click: reset</span>
+    </div>
+    <div class="eb-btns">
+        <button class="btn ghost" id="eb-copy" data-i18n-title="edit_copy_desc"><i data-icon="save"></i><span data-i18n="edit_copy">Copy layout</span></button>
+        <button class="btn ghost" id="eb-reset"><i data-icon="reset"></i><span data-i18n="edit_reset_all">Reset all</span></button>
+        <button class="btn" id="eb-cancel"><span data-i18n="edit_cancel">Cancel</span></button>
+        <button class="btn primary" id="eb-save"><span data-i18n="edit_save">Save</span></button>
+    </div>
+</div>
+
+<script src="app.js"></script>
+<script src="ox.js"></script>
+</body>
+</html>
