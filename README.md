@@ -1,5 +1,7 @@
 # BS HUD
 
+![BS HUD](preview.png)
+
 **Author:** Brevix Scripts
 **Version:** 1.0.0
 **Discord:** [discord.gg/vKarEkmfXD](https://discord.gg/vKarEkmfXD)
